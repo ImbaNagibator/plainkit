@@ -1,6 +1,6 @@
 {
   "name": "daily-forge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A zero-dependency TypeScript toolkit that grows by one complete, tested utility every day.",
   "type": "module",
   "license": "MIT",
