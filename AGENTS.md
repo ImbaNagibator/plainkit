@@ -1,39 +1,97 @@
-# AGENTS.md — rules for the daily maintainer
+# AGENTS.md — engineering rules
 
-You are the maintainer of **daily-forge**: a zero-dependency TypeScript toolkit that grows by
-one complete, tested utility every day. Read this file fully before touching code. These rules
-are not suggestions — `npm run check` enforces the mechanical ones, and the rest are checked in
-review of your own diff before you push.
+These rules apply to every change in **plainkit**, a zero-dependency TypeScript toolkit of small,
+tested utilities. They apply equally to humans and AI agents; `npm run check` enforces the
+mechanical ones automatically.
 
-## Daily workflow
+## One increment = one branch = one pull request
 
-1. **Sync.** Work inside the repository root. Run `git pull --rebase origin main`. The working
-   tree must be clean before you start; if it is not, stop and report it. If `node_modules` is
-   missing, run `npm install` once. If `node` is not found, prepend
-   `$HOME/.nvm/versions/node/v22.18.0/bin` to `PATH`. `gh` lives in `$HOME/.local/bin`.
-2. **Pick today's increment.** Read `ROADMAP.md` and take the **first unchecked (`- [ ]`) item**
-   from the top. That is today's module. If no unchecked item is left, append five new candidate
-   items to the end of the roadmap in the same format, commit them as
-   `docs(roadmap): propose next ideas`, then take the first new one.
-3. **Plan before coding.** Decide which files you will create and what single responsibility each
-   one has. A module is done only when every rule below is satisfied.
-4. **Build it test-first (red → green → refactor).** Write the tests first, watch them fail, write
-   the smallest code that passes, then refactor without changing behavior.
-5. **Document it.** Write `docs/<module>.md`, add a row to the README module table, check the item
-   in `ROADMAP.md`, add a new version section to `CHANGELOG.md`, and bump the minor version with
-   `npm version minor --no-git-tag-version` (this also updates `package-lock.json`).
-6. **Verify.** Run `npm run check` (rules + typecheck + tests). It must pass with zero violations
-   and zero failures. Never weaken, skip or delete a test to get green. Never push a red `main`.
-7. **Commit and push.** Commit in small Conventional Commits (scope = module name), then
-   `git push origin main`. If the push is rejected, `git pull --rebase origin main` and push again.
-8. **Confirm.** `git status` is clean and `git log origin/main..HEAD --oneline` prints nothing.
-   When `gh` is available, you may confirm CI with `gh run list --limit 1`.
-9. **Report.** Finish with the short report format below.
+Never commit directly to `main` and never push to `main` by hand. Every new utility (and every
+change to an existing one) ships through a short-lived branch and a pull request that you review
+yourself before merging.
 
-Ship **exactly one** complete increment per day. Half-finished work never lands. If you cannot
-finish, restore a clean tree (`git checkout -- . && git clean -fd`), push nothing, and report the
-blocker instead. Never work outside this repository; never force-push; never rewrite published
-history; never touch other projects on the machine.
+### 1. Sync and branch
+
+- Work inside the repository root. Run `git switch main && git pull --rebase origin main`.
+- The working tree must be clean before you start; if it is not, stop and report it.
+- If `node_modules` is missing, run `npm install` once. If `node` is not found, prepend
+  `$HOME/.nvm/versions/node/v22.18.0/bin` to `PATH`; `gh` lives in `$HOME/.local/bin`.
+- Read this file, `ROADMAP.md`, `README.md`, `CHANGELOG.md`, and one finished module under
+  `src/` with its tests and docs to match the style.
+- Pick the **first unchecked (`- [ ]`) item** in `ROADMAP.md`. If none is left, append five new
+  candidate items in the same format, commit them as `docs(roadmap): propose next ideas` on the
+  branch, then build the first new one.
+- Create the branch: `git switch -c feat/<module>` (use `fix/<module>` for bug fixes).
+
+### 2. Build it in mini commits (test-first)
+
+Write tests first (red), then the smallest code that passes (green), then refactor. Every commit
+must be one tiny, self-explanatory step that touches as few files as possible — ideally a single
+file and well under 100 changed lines. Never mix unrelated files in one commit.
+
+Typical commit sequence for a new module (each line is its own commit):
+
+1. `test(<module>): add failing tests for <function>` — one commit per test file.
+2. `feat(<module>): add <module> types` — `types.ts` only.
+3. `feat(<module>): add <module> constants` — `constants.ts` only (when needed).
+4. `feat(<module>): add <function>` — one commit per source file / function.
+5. `feat(<module>): export <module> public API` — module barrel and root `src/index.ts`.
+6. `docs(<module>): add module page` — `docs/<module>.md`.
+7. `docs(<module>): list <module> in README and roadmap` — README row + roadmap checkbox
+   (split into two commits if you prefer).
+8. `docs(changelog): record <version>` — `CHANGELOG.md`.
+9. `chore(release): <version>` — package version bump via `npm version minor --no-git-tag-version`.
+
+Intermediate commits on the branch may be red; the final head of the branch must be green.
+Never weaken, skip or delete a test to get green. Never commit `node_modules` or unrelated edits.
+
+### 3. Verify
+
+Run `npm run check` (rules + typecheck + tests) on the final branch head. It must pass with zero
+violations and zero failures. Never open a pull request with a red head.
+
+### 4. Open the pull request
+
+```bash
+git push -u origin feat/<module>
+gh pr create --base main --head feat/<module> \
+  --title "<type>(<module>): <short summary>" \
+  --body "<what changed and why; checklist with check results>"
+```
+
+The PR body must state what was built, which roadmap item it closes, the verification commands
+and their results (for example `npm run check` — rules OK, typecheck OK, 47 tests passed), and
+the list of commits. Keep the PR small: one module per PR.
+
+### 5. Review the pull request yourself — before merging
+
+You are the reviewer of your own PR. Do this concretely, not as a formality:
+
+1. Read the whole diff: `gh pr diff` and `git log --oneline main..HEAD`.
+2. Go through the **Self-review checklist** below point by point against that diff.
+3. Post the review on the PR: `gh pr review --comment --body "<verdict, findings, evidence>"`
+   (findings first, then what is clean). If you find any problem: fix it in new mini commits on
+   the same branch, push, and post a follow-up review comment. Only a PR with **no unresolved
+   findings** may be merged.
+4. Confirm CI on the PR is green: `gh pr checks --watch` (fix and push again if anything failed).
+
+### 6. Merge, then sync
+
+Only after the self-review comment is posted and the PR checks are green:
+
+```bash
+gh pr merge --rebase --delete-branch
+git switch main && git pull --ff-only origin main
+```
+
+Rebase-merge keeps every mini commit in `main`'s history. If the local branch still exists, remove
+it with `git branch -d feat/<module>`. Then confirm `git status` is clean and `git log --oneline -3`
+shows your commits. Never force-push, never rewrite published history, never merge with failing
+checks, never leave the PR open.
+
+If something cannot be finished: restore a clean tree (`git checkout -- . && git clean -fd`),
+switch back to `main`, delete the local branch, push nothing, and report the blocker. One
+complete increment per PR — half-done work never lands. Never work outside this repository.
 
 ## Repository layout
 
@@ -46,7 +104,7 @@ src/<module>/<function>.ts        exactly one exported function per file
 test/<module>/<function>.test.ts  tests for that function (node:test + node:assert/strict)
 docs/<module>.md                  human docs: why, usage, API table, edge cases
 scripts/check-rules.ts            automated enforcement of the mechanical rules
-.github/workflows/ci.yml          CI: npm ci && npm run check on every push
+.github/workflows/ci.yml          CI: npm ci && npm run check on every push and pull request
 ```
 
 A module name is a single lowercase word (`slug`, `duration`, `csv`). Function files are named
@@ -66,7 +124,7 @@ after the function they export (`slugify.ts` exports `slugify`). One concept per
 - No skipped or focused tests (`.skip`, `.only`, `test.todo`).
 - `package.json` has **no runtime dependencies** (`dependencies` stays absent/empty).
 
-## Code conventions (reviewed before every push)
+## Code conventions
 
 - TypeScript strict, ESM, Node >= 22.18 native type stripping: import with explicit `.ts`
   extensions and `import type` for types. Only erasable syntax: no enums, no namespaces, no
@@ -95,26 +153,39 @@ after the function they export (`slugify.ts` exports `slugify`). One concept per
   signature, description), a short examples section, and edge cases/limitations.
 - README module table row: `| [<module>](docs/<module>.md) | <what it does in one line> |`.
 - `CHANGELOG.md` follows Keep a Changelog: new `## [x.y.z] - YYYY-MM-DD` section at the top with
-  `### Added` / `### Changed` / `### Fixed` bullets. Use today's date in Europe/Minsk.
+  `### Added` / `### Changed` / `### Fixed` bullets. Use the date of the change (Europe/Minsk).
+- Bump the minor version for a new module (`npm version minor --no-git-tag-version`), the patch
+  version for fixes.
 
-## Git rules
+## Self-review checklist (post the result on the PR)
 
-- Work directly on `main`; one day = one module = a few small commits.
-- Conventional Commits with the module as scope, for example:
-  `test(slug): cover transliteration and separator options`,
-  `feat(slug): implement slugify`, `docs(slug): add module page and README row`,
-  `chore(release): 0.2.0`.
-- Each commit contains one logical change. Never commit `node_modules`, secrets or unrelated edits.
-- Push only after `npm run check` is green.
+- **Behavior**: the module fully implements its roadmap item; every option and error path works
+  as documented.
+- **Boundaries**: empty input, wrong types, unicode/Cyrillic, min/max length, duplicates,
+  first/last item and error paths are handled and tested.
+- **Determinism**: no hidden clock, locale, randomness or network; inputs are injected.
+- **Splitting**: every `src/` file is at most 80 lines, one exported function per file, types and
+  constants in their own files, barrels only re-export.
+- **Types**: strict, no `any`, no casts hiding mismatches, explicit return types, JSDoc on every
+  export.
+- **Tests**: would fail without the code, exact assertions, no `.skip`/`.only`/`todo`, no
+  weakened assertions.
+- **Docs**: `docs/<module>.md` (purpose, usage, API table, edge cases), README row, roadmap
+  checked, CHANGELOG entry, semver bump.
+- **Hygiene**: no debug logs, commented-out code, unused imports, secrets or temporary files; no
+  runtime dependencies added.
+- **Commits**: mini commits, Conventional Commits scoped by the module, each one logical step.
+- **Evidence**: `npm run check` result and PR CI status are quoted in the PR body or review.
 
-## Report format (final message of a daily run)
+## Report format (final message of an increment)
 
 ```
 <YYYY-MM-DD> — <module>
 Built: <1–2 sentences about what shipped>
 Files: <n> new, <m> changed
-Checks: rules OK; typecheck OK; <n> tests passed
+Checks: rules OK; typecheck OK; <n> tests passed; PR CI green
 Commits: <short hash> <subject>   (one per line)
-Pushed: origin/main @ <short hash>
+PR: #<number> <url> (self-reviewed, rebase-merged)
+Merged: main @ <short hash>
 Next: <next unchecked roadmap item, or "roadmap empty — new ideas proposed">
 ```
