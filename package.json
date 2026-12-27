@@ -1,15 +1,14 @@
 {
-  "name": "daily-forge",
+  "name": "plainkit",
   "version": "0.2.0",
-  "description": "A zero-dependency TypeScript toolkit that grows by one complete, tested utility every day.",
+  "description": "A zero-dependency TypeScript toolkit: small, focused, strictly typed utilities for Node.js.",
   "type": "module",
   "license": "MIT",
   "keywords": [
     "typescript",
     "toolkit",
     "utilities",
-    "zero-dependencies",
-    "daily"
+    "zero-dependencies"
   ],
   "exports": {
     ".": "./src/index.ts"
