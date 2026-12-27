@@ -17,5 +17,5 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Repository scaffold: maintainer rules (`AGENTS.md`), roadmap, changelog, CI workflow and the
+- Repository scaffold: engineering rules (`AGENTS.md`), roadmap, changelog, CI workflow and the
   self-checking rules script (`scripts/check-rules.ts`) with tests.

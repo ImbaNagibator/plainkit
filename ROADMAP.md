@@ -1,8 +1,8 @@
 # Roadmap
 
-The daily maintainer always takes the **first unchecked item** from the top. Finished items stay
-in place as a record of what shipped. When the list runs out, the maintainer appends five new
-candidates in the same format.
+Work proceeds top to bottom: the **first unchecked item** is the next increment. Finished items
+stay in place as a record of what shipped. When the list runs out, append five new candidates in
+the same format before starting the next one.
 
 ## Phase 1 — Text & strings
 
@@ -56,6 +56,6 @@ candidates in the same format.
 
 ## Phase 7 — Polish
 
-- [ ] **cli** — a small `bin/daily-forge.ts` CLI exposing finished modules as subcommands (`slug`, `bytes`, `duration`, ...), with `--help` and per-command usage.
+- [ ] **cli** — a small `bin/plainkit.ts` CLI exposing finished modules as subcommands (`slug`, `bytes`, `duration`, ...), with `--help` and per-command usage.
 - [ ] **examples** — a `docs/examples.md` cookbook showing realistic combinations of the modules.
 - [ ] **perf-notes** — a short `docs/performance.md` with input-size notes and micro-benchmarks for the library.
