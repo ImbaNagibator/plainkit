@@ -1,13 +1,12 @@
-# daily-forge
+# plainkit
 
-[![CI](https://github.com/ImbaNagibator/daily-forge/actions/workflows/ci.yml/badge.svg)](https://github.com/ImbaNagibator/daily-forge/actions/workflows/ci.yml)
+[![CI](https://github.com/ImbaNagibator/plainkit/actions/workflows/ci.yml/badge.svg)](https://github.com/ImbaNagibator/plainkit/actions/workflows/ci.yml)
 
-A zero-dependency TypeScript toolkit that grows by one complete, tested utility every day.
+A zero-dependency TypeScript toolkit: small, focused, strictly typed utilities for Node.js.
 
-An autonomous maintainer — a scheduled OpenCode agent — wakes up every day at **20:00 (Europe/Minsk)**,
-picks the next item from [ROADMAP.md](ROADMAP.md), builds it test-first under the rules in
-[AGENTS.md](AGENTS.md), and pushes the result here. `main` is always green: the rules check, strict
-typecheck and tests must pass before every push, and CI re-runs them on GitHub.
+Every utility lives in its own folder under `src/`, is split into tiny single-purpose files and
+is covered by tests for the happy path and the edge cases. The public API is re-exported from the
+package root, and the roadmap of planned utilities is in [ROADMAP.md](ROADMAP.md).
 
 ## Modules
 
@@ -18,10 +17,12 @@ typecheck and tests must pass before every push, and CI re-runs them on GitHub.
 ## Usage
 
 ```ts
-import { /* module functions */ } from "daily-forge"
+import { slugify } from "plainkit"
+
+slugify("Привет, мир!") // "privet-mir"
 ```
 
-Node.js >= 22.18 (native TypeScript type stripping). No runtime dependencies.
+Requires Node.js >= 22.18 (native TypeScript type stripping). No runtime dependencies.
 
 ## Development
 
@@ -30,14 +31,18 @@ npm install
 npm run check   # rules check + typecheck + tests
 ```
 
-## How it works
+## Contributing
 
-- [AGENTS.md](AGENTS.md) — the maintainer's rules: layout, code style, tests, docs, commits, daily flow.
-- [ROADMAP.md](ROADMAP.md) — the backlog; the first unchecked item is the next increment.
+- [AGENTS.md](AGENTS.md) — engineering rules: layout, code style, tests, docs, commits and the review checklist.
+- [ROADMAP.md](ROADMAP.md) — planned utilities; the first unchecked item is next.
 - [CHANGELOG.md](CHANGELOG.md) — what shipped when.
 - [docs/](docs/) — one page per module.
 - [scripts/check-rules.ts](scripts/check-rules.ts) — enforces the mechanical rules: file length, one
   export per file, tests and docs for every module, no `any`, no runtime dependencies.
+
+Changes go through a short-lived branch (`feat/<module>`) with small Conventional Commits, a pull
+request, a self-review against the checklist in `AGENTS.md`, green CI, and a rebase-merge. Direct
+pushes to `main` are not allowed.
 
 ## License
 
