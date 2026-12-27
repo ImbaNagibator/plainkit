@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-27
+
+### Added
+
+- `truncate` module: `truncate()` shortens text to a maximum length in Unicode code points,
+  cutting at a word boundary when possible (or hard-cutting with `wordBoundary: false`), with a
+  configurable `ellipsis` including `""` and `"…"`, never exceeding `maxLength` or splitting a
+  surrogate pair. Includes `docs/truncate.md` and unit tests for every helper.
+
 ## [0.2.0] - 2026-12-27
 
 ### Added
