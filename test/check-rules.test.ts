@@ -85,7 +85,7 @@ describe("analyzeSource", () => {
 
 describe("checkRepo", () => {
   test("accepts a complete module and reports missing pieces", () => {
-    const root = mkdtempSync(join(tmpdir(), "daily-forge-rules-"))
+    const root = mkdtempSync(join(tmpdir(), "plainkit-rules-"))
     try {
       mkdirSync(join(root, "src", "greet"), { recursive: true })
       mkdirSync(join(root, "test", "greet"), { recursive: true })
