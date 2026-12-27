@@ -1,0 +1,36 @@
+{
+  "name": "daily-forge",
+  "version": "0.1.0",
+  "description": "A zero-dependency TypeScript toolkit that grows by one complete, tested utility every day.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "typescript",
+    "toolkit",
+    "utilities",
+    "zero-dependencies",
+    "daily"
+  ],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "check:rules": "node scripts/check-rules.ts",
+    "check": "npm run check:rules && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}
