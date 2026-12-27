@@ -11,9 +11,9 @@ typecheck and tests must pass before every push, and CI re-runs them on GitHub.
 
 ## Modules
 
-| Module | Docs | What it does |
-| --- | --- | --- |
-| _Day 1 is on its way — the first module lands with the next run._ | | |
+| Module | What it does |
+| --- | --- |
+| [slug](docs/slug.md) | Lowercase, URL-safe slugs with diacritic stripping, Cyrillic transliteration, custom separator, length limit and strict empty-result errors. |
 
 ## Usage
 

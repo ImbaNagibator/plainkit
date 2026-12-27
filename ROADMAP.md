@@ -6,7 +6,7 @@ candidates in the same format.
 
 ## Phase 1 — Text & strings
 
-- [ ] **slug** — URL-safe slugify: lowercase, strip diacritics, transliterate Cyrillic, configurable separator and max length, strict mode that throws on empty results.
+- [x] **slug** — URL-safe slugify: lowercase, strip diacritics, transliterate Cyrillic, configurable separator and max length, strict mode that throws on empty results.
 - [ ] **truncate** — truncate text to a maximum length at a word boundary when possible, with a custom ellipsis, never cutting a surrogate pair.
 - [ ] **template** — tiny `{name}` interpolation with `{{` escaping, strict mode for unknown keys, and a list of missing keys in the error.
 - [ ] **plural** — pluralize a word for a count with `en` and `ru` rules (one/few/many/other), custom word forms.
