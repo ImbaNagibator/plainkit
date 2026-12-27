@@ -1,9 +1,9 @@
 /**
  * Cuts a code point sequence to `limit` code points, preferring a word boundary.
  *
- * When the cut falls inside a word, the prefix is shortened to the word before it.
- * Whitespace next to the cut is never included in the result, and a missing boundary
- * or a boundary that would leave nothing falls back to a hard cut at `limit`.
+ * When the cut falls inside a word, the prefix is shortened to the word before it and
+ * trailing whitespace is trimmed. A missing boundary or a boundary that would leave
+ * nothing falls back to a hard cut at `limit`.
  *
  * @param characters - Text split into Unicode code points.
  * @param limit - Maximum number of code points to keep; values <= 0 yield `""`.
