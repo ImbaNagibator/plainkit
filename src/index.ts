@@ -1,2 +1,3 @@
 // Public API barrel. One `export * from "./<module>/index.ts"` line per module, sorted alphabetically.
 export * from "./slug/index.ts"
+export * from "./truncate/index.ts"
