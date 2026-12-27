@@ -9,7 +9,7 @@ separator, optionally enforces a maximum length, and can throw instead of return
 ## Usage
 
 ```ts
-import { slugify } from "daily-forge"
+import { slugify } from "plainkit"
 
 slugify("Привет, мир!") // "privet-mir"
 slugify("Crème Brûlée", { separator: "_" }) // "creme_brulee"
