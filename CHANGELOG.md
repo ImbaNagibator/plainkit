@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-28
+
+### Added
+
+- `template` module: `template()` interpolates `{name}` placeholders with string, number,
+  boolean and bigint values, collapses `{{`/`}}` into literal braces, leaves malformed braces and
+  missing placeholders untouched by default, and in `strict: true` mode throws an error listing
+  every missing key in first-appearance order. Includes `docs/template.md` and unit tests for
+  every helper.
+
 ## [0.3.0] - 2026-12-27
 
 ### Added
