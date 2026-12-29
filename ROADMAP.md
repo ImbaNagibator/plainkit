@@ -9,7 +9,7 @@ the same format before starting the next one.
 - [x] **slug** — URL-safe slugify: lowercase, strip diacritics, transliterate Cyrillic, configurable separator and max length, strict mode that throws on empty results.
 - [x] **truncate** — truncate text to a maximum length at a word boundary when possible, with a custom ellipsis, never cutting a surrogate pair.
 - [x] **template** — tiny `{name}` interpolation with `{{` escaping, strict mode for unknown keys, and a list of missing keys in the error.
-- [ ] **plural** — pluralize a word for a count with `en` and `ru` rules (one/few/many/other), custom word forms.
+- [x] **plural** — pluralize a word for a count with `en` and `ru` rules (one/few/many/other), custom word forms.
 - [ ] **case** — convert identifiers between `camelCase`, `PascalCase`, `snake_case`, `kebab-case` and `CONSTANT_CASE`, handling acronyms and digits.
 - [ ] **wrap** — wrap text to a column width, preserving existing newlines, with configurable break on words and hard-break of long words.
 
