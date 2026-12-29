@@ -17,25 +17,27 @@ describe("plural", () => {
   })
 
   test("selects Russian word forms by count", () => {
-    assert.equal(plural(1, apple), "яблоко")
-    assert.equal(plural(2, apple), "яблока")
-    assert.equal(plural(3, apple), "яблока")
-    assert.equal(plural(4, apple), "яблока")
-    assert.equal(plural(5, apple), "яблок")
-    assert.equal(plural(0, apple), "яблок")
-    assert.equal(plural(11, apple), "яблок")
-    assert.equal(plural(21, apple), "яблоко")
-    assert.equal(plural(22, apple), "яблока")
-    assert.equal(plural(25, apple), "яблок")
-    assert.equal(plural(1.5, apple), "яблока")
+    const options: PluralOptions = { locale: "ru" }
+    assert.equal(plural(1, apple, options), "яблоко")
+    assert.equal(plural(2, apple, options), "яблока")
+    assert.equal(plural(3, apple, options), "яблока")
+    assert.equal(plural(4, apple, options), "яблока")
+    assert.equal(plural(5, apple, options), "яблок")
+    assert.equal(plural(0, apple, options), "яблок")
+    assert.equal(plural(11, apple, options), "яблок")
+    assert.equal(plural(21, apple, options), "яблоко")
+    assert.equal(plural(22, apple, options), "яблока")
+    assert.equal(plural(25, apple, options), "яблок")
+    assert.equal(plural(1.5, apple, options), "яблока")
   })
 
   test("accepts the locale option and defaults to English", () => {
+    const forms: PluralForms = { one: "one", few: "few", many: "many", other: "other" }
     const options: PluralOptions = { locale: "ru" }
-    assert.equal(plural(1, apple, options), "яблоко")
-    assert.equal(plural(1, apple), "яблока")
-    assert.equal(plural(2, item, { locale: "en" }), "items")
-    assert.equal(plural(1, item), "item")
+    assert.equal(plural(2, forms, options), "few")
+    assert.equal(plural(2, forms), "other")
+    assert.equal(plural(2, forms, { locale: "en" }), "other")
+    assert.equal(plural(1, forms), "one")
   })
 
   test("falls back to the other form for missing categories", () => {
