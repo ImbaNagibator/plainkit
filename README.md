@@ -12,6 +12,7 @@ package root, and the roadmap of planned utilities is in [ROADMAP.md](ROADMAP.md
 
 | Module | What it does |
 | --- | --- |
+| [plural](docs/plural.md) | Pick plural word forms for a count with English and Russian rules, custom forms per category and fallback to `other`. |
 | [slug](docs/slug.md) | Lowercase, URL-safe slugs with diacritic stripping, Cyrillic transliteration, custom separator, length limit and strict empty-result errors. |
 | [template](docs/template.md) | Tiny `{name}` interpolation with `{{`/`}}` escaping, strict mode that lists missing keys and formatting for primitive values. |
 | [truncate](docs/truncate.md) | Shorten text to a maximum length at a word boundary with a custom ellipsis, never splitting surrogate pairs. |
