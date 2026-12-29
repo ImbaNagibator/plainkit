@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-29
+
+### Added
+
+- `plural` module: `plural()` selects a word form for a count using built-in `en` (one/other)
+  and `ru` (one/few/many/other) rules, custom forms per category with fallback to `other`,
+  absolute values for negative counts, fractions as `other`, and clear errors for invalid
+  counts, forms or options. Includes `docs/plural.md` and unit tests for every helper.
+
 ## [0.4.0] - 2026-12-28
 
 ### Added
