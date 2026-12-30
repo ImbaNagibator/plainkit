@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2026-12-30
+
+### Added
+
+- `case` module: `convertCase()` converts identifiers between `camel`, `pascal`, `snake`, `kebab`
+  and `constant` styles, splitting on separators, camel-case transitions, acronym boundaries and
+  uppercase letters after digits, keeping digits attached to the preceding word, handling Unicode
+  and Cyrillic letters, and throwing clear errors for non-string input or unsupported styles.
+  Includes `docs/case.md` and unit tests for every helper.
+
 ## [0.5.0] - 2026-12-29
 
 ### Added
