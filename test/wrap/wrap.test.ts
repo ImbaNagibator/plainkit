@@ -16,7 +16,7 @@ describe("wrap", () => {
   })
 
   test("preserves existing newlines and empty lines", () => {
-    assert.equal(wrap("one two three\nfour five", { width: 7 }), "one two\nthree\nfour five")
+    assert.equal(wrap("one two three\nfour five", { width: 9 }), "one two\nthree\nfour five")
     assert.equal(wrap("a\n\nb", { width: 5 }), "a\n\nb")
     assert.equal(wrap("a\n\n\nb", { width: 5 }), "a\n\n\nb")
   })
