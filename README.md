@@ -12,6 +12,7 @@ package root, and the roadmap of planned utilities is in [ROADMAP.md](ROADMAP.md
 
 | Module | What it does |
 | --- | --- |
+| [bytes](docs/bytes.md) | Format and parse byte sizes in decimal SI (kB) and binary IEC (KiB) units with configurable precision and locale-independent parsing. |
 | [case](docs/case.md) | Convert identifiers between camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE, handling acronyms and digits. |
 | [plural](docs/plural.md) | Pick plural word forms for a count with English and Russian rules, custom forms per category and fallback to `other`. |
 | [slug](docs/slug.md) | Lowercase, URL-safe slugs with diacritic stripping, Cyrillic transliteration, custom separator, length limit and strict empty-result errors. |
