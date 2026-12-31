@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.8.0] - 2027-01-01
+
+### Added
+
+- `bytes` module: `formatBytes()` renders byte counts in decimal SI (`B`, `kB`, `MB`, ..., `EB`)
+  and binary IEC (`B`, `KiB`, `MiB`, ..., `EiB`) units with configurable `system` and `precision`
+  (0-20 fractional digits, trailing zeros stripped), negative values and locale-independent
+  output. `parseBytes()` parses size strings with optional sign, dot decimals, whitespace and
+  case-insensitive SI/IEC units, a configurable `defaultUnit`, and clear errors for malformed
+  input, unknown units and overflow. Includes `docs/bytes.md` and unit tests for every helper.
+
 ## [0.7.0] - 2026-12-31
 
 ### Added
