@@ -17,6 +17,7 @@ package root, and the roadmap of planned utilities is in [ROADMAP.md](ROADMAP.md
 | [slug](docs/slug.md) | Lowercase, URL-safe slugs with diacritic stripping, Cyrillic transliteration, custom separator, length limit and strict empty-result errors. |
 | [template](docs/template.md) | Tiny `{name}` interpolation with `{{`/`}}` escaping, strict mode that lists missing keys and formatting for primitive values. |
 | [truncate](docs/truncate.md) | Shorten text to a maximum length at a word boundary with a custom ellipsis, never splitting surrogate pairs. |
+| [wrap](docs/wrap.md) | Wrap text to a column width, preserving existing newlines, with word-boundary wrapping and hard-breaking of long words. |
 
 ## Usage
 
