@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-12-31
+
+### Added
+
+- `wrap` module: `wrap()` breaks text into lines of at most `width` Unicode code points,
+  preserving existing newlines and blank lines, normalizing CRLF/CR to LF, wrapping at word
+  boundaries with whitespace collapsing (`breakWords`, default `true`), hard-breaking words longer
+  than `width` (or keeping them intact with `breakLongWords: false`), hard-cutting lines when
+  `breakWords: false`, and throwing clear errors for non-string text or invalid options. Includes
+  `docs/wrap.md` and unit tests for every helper.
+
 ## [0.6.0] - 2026-12-30
 
 ### Added
