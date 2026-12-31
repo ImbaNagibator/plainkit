@@ -11,7 +11,7 @@ the same format before starting the next one.
 - [x] **template** — tiny `{name}` interpolation with `{{` escaping, strict mode for unknown keys, and a list of missing keys in the error.
 - [x] **plural** — pluralize a word for a count with `en` and `ru` rules (one/few/many/other), custom word forms.
 - [x] **case** — convert identifiers between `camelCase`, `PascalCase`, `snake_case`, `kebab-case` and `CONSTANT_CASE`, handling acronyms and digits.
-- [ ] **wrap** — wrap text to a column width, preserving existing newlines, with configurable break on words and hard-break of long words.
+- [x] **wrap** — wrap text to a column width, preserving existing newlines, with configurable break on words and hard-break of long words.
 
 ## Phase 2 — Numbers & time
 
