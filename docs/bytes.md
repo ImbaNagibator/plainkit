@@ -99,8 +99,10 @@ parseBytes(".5") // 0.5
 - Without a unit suffix, `parseBytes` uses `defaultUnit` (bytes by default). `defaultUnit` accepts
   the same case-insensitive spellings; unsupported units throw a `TypeError`, while an unknown unit
   inside the parsed text throws a `RangeError`.
-- `parseBytes` returns a finite number; malformed text, unknown units and results that overflow to
-  infinity throw a `RangeError`. Negative zero is normalized to `0`. Sizes are multiplied using
+- `parseBytes` requires `text` to be a string and `options` to be a plain object; wrong types
+  (including a non-string `defaultUnit`) throw a `TypeError`. Malformed text, unknown unit suffixes
+  and results that overflow to infinity throw a `RangeError`. Negative zero is normalized to `0`.
+  Parsed sizes are always finite numbers. Sizes are multiplied using
   standard JavaScript floating-point arithmetic, so decimal fractions that are not exact in binary
   (and the byte counts derived from them) can carry ordinary floating-point rounding.
 - Both functions are pure and deterministic: no locale, timezone, clock, randomness, I/O or
