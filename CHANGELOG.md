@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.10.0] - 2027-01-02
+
+### Added
+
+- `relative-time` module: `formatRelativeTime()` formats a timestamp (epoch milliseconds or `Date`)
+  relative to a required `now` in `en` and `ru` without `Intl.RelativeTimeFormat`, rendering past
+  times (`5 minutes ago`, `5 минут назад`), future times (`in 2 days`, `через 2 дня`) and
+  differences that round to zero (`just now`, `только что`). Units are chosen automatically from
+  seconds up to 365-day years with rounded amounts promoted at unit limits, English singular/plural
+  labels, and Russian one/few/many forms in the accusative case. Includes `docs/relative-time.md`
+  and unit tests for every helper.
+
 ## [0.9.0] - 2027-01-01
 
 ### Added
