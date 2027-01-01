@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.9.0] - 2027-01-01
+
+### Added
+
+- `duration` module: `parseDuration()` parses compact (`1h 30m`, `500ms`, `2d`) and verbose
+  (`1 hour 30 minutes`) duration strings into milliseconds, accepting mixed, repeated and
+  out-of-order units, dot decimals, a leading sign that applies to the whole duration, a
+  configurable `defaultUnit` for bare numbers, and clear errors for malformed input, unknown units
+  and overflow. `formatDuration()` renders milliseconds as compact or verbose text with
+  singular/plural labels, rounding to the nearest millisecond, splitting into weeks, days, hours,
+  minutes, seconds and milliseconds, omitting zero components, and rejecting non-finite or
+  out-of-range values. Includes `docs/duration.md` and unit tests for every helper.
+
 ## [0.8.0] - 2027-01-01
 
 ### Added
