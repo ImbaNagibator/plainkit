@@ -16,6 +16,7 @@ package root, and the roadmap of planned utilities is in [ROADMAP.md](ROADMAP.md
 | [case](docs/case.md) | Convert identifiers between camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE, handling acronyms and digits. |
 | [duration](docs/duration.md) | Parse and format human durations in milliseconds with compact and verbose output and locale-independent units. |
 | [plural](docs/plural.md) | Pick plural word forms for a count with English and Russian rules, custom forms per category and fallback to `other`. |
+| [relative-time](docs/relative-time.md) | Format a timestamp relative to a given `now` in English or Russian with automatic unit selection and plural-aware wording. |
 | [slug](docs/slug.md) | Lowercase, URL-safe slugs with diacritic stripping, Cyrillic transliteration, custom separator, length limit and strict empty-result errors. |
 | [template](docs/template.md) | Tiny `{name}` interpolation with `{{`/`}}` escaping, strict mode that lists missing keys and formatting for primitive values. |
 | [truncate](docs/truncate.md) | Shorten text to a maximum length at a word boundary with a custom ellipsis, never splitting surrogate pairs. |
