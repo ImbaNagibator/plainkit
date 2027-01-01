@@ -17,7 +17,7 @@ the same format before starting the next one.
 
 - [x] **bytes** — format and parse byte sizes in SI (kB) and binary (KiB) units with configurable precision and locale-independent parsing.
 - [x] **duration** — parse and format human durations like `1h 30m`, `500ms`, `2d`, with compact and verbose output.
-- [ ] **relative-time** — format a timestamp relative to a given "now" in `en` and `ru` (`5 minutes ago`, `через 2 дня`) without `Intl.RelativeTimeFormat` locale surprises.
+- [x] **relative-time** — format a timestamp relative to a given "now" in `en` and `ru` (`5 minutes ago`, `через 2 дня`) without `Intl.RelativeTimeFormat` locale surprises.
 - [ ] **range** — numeric helpers: `clamp`, `lerp`, `inverseLerp`, `mapRange`, `snapToStep`, each as its own tiny file with boundary handling.
 - [ ] **stats** — `mean`, `median`, `percentile` and `standardDeviation` for non-empty numeric lists, with clear errors for empty input.
 
