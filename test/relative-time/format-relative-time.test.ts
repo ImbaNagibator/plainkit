@@ -57,6 +57,12 @@ describe("formatRelativeTime", () => {
     assert.throws(() => formatRelativeTime(new Date(Number.NaN), { now }), /timestamp must be a valid Date/)
     assert.throws(() => formatRelativeTime("1000" as unknown as number, { now }), /timestamp/)
     assert.throws(() => formatRelativeTime(1e308, { now: -1e308 }), /too far apart/)
+    assert.throws(() => formatRelativeTime(1e16, { now: 0 }), /too far apart/)
+    assert.throws(() => formatRelativeTime(new Date(8.64e15), { now: new Date(-8.64e15) }), /too far apart/)
+  })
+
+  test("accepts differences up to the maximum safe integer", () => {
+    assert.equal(formatRelativeTime(Number.MAX_SAFE_INTEGER, { now: 0 }), "in 285616 years")
   })
 
   test("rejects invalid options", () => {
