@@ -25,10 +25,11 @@ export function formatRelativeTime(timestamp: RelativeTimeInput, options: Relati
   const { now, locale } = resolveOptions(options)
   const time = toTimestamp(timestamp, "formatRelativeTime: timestamp")
   const difference = time - now
-  if (!Number.isFinite(difference)) {
+  const magnitude = Math.abs(difference)
+  if (!Number.isFinite(magnitude) || magnitude > Number.MAX_SAFE_INTEGER) {
     throw new RangeError("formatRelativeTime: timestamps are too far apart")
   }
-  const { unit, value } = selectQuantity(Math.abs(difference))
+  const { unit, value } = selectQuantity(magnitude)
   if (value === 0) return NOW_TEXT[locale]
   const amount = formatAmount(value, unit, locale)
   const future = difference > 0
